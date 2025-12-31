@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Chat UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <input id="theme-toggle" type="checkbox" class="theme-toggle" aria-hidden="true" style="position:absolute;left:-9999px;">
+  <main class="chat-app">
+    <header class="chat-header">
+      <div class="chat-left">
+        <div class="chat-title">Chat</div>
+        <div class="chat-meta">Online • 2 participants</div>
+      </div>
+      <div class="chat-controls">
+        <input class="chat-search" type="search" placeholder="Search messages…" aria-label="Search messages">
+        <label for="theme-toggle" class="theme-label" title="Toggle light theme">☀︎</label>
+      </div>
+    </header>
+
+    <section class="messages" aria-live="polite">
+      <div class="date-sep">Today</div>
+      <div class="unread-separator">Unread messages</div>
+
+      <article class="message message--received group-start">
+        <div class="avatar">A</div>
+        <div class="bubble">
+          <div class="bubble-text">Hey! Welcome to the sample chat UI. Try the reaction toggle on each message.</div>
+          <div class="meta">9:03 AM</div>
+        </div>
+        <div class="actions">
+          <input id="r1" type="checkbox" class="toggle-reactions">
+          <label for="r1" class="action-btn">React</label>
+          <div class="reactions">
+            <button aria-label="Like" class="react">👍</button>
+            <button aria-label="Love" class="react">❤️</button>
+            <button aria-label="Laugh" class="react">😂</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="message message--sent group-end">
+        <div class="bubble">
+          <div class="bubble-text">Nice — this looks great. No JavaScript needed.</div>
+          <div class="meta">9:04 AM</div>
+        </div>
+        <div class="avatar avatar--self">Y</div>
+        <div class="actions">
+          <details class="msg-info">
+            <summary class="action-btn">⋯</summary>
+            <div class="info-body">Delivered • Read</div>
+          </details>
+        </div>
+      </article>
+
+      <article class="message message--received group-start">
+        <div class="avatar">A</div>
+        <div class="bubble">
+          <div class="bubble-text">It’s responsive, accessible, and easy to customize. Hover a message to see options.</div>
+          <div class="meta">9:05 AM</div>
+        </div>
+        <div class="actions">
+          <input id="r2" type="checkbox" class="toggle-reactions">
+          <label for="r2" class="action-btn">React</label>
+          <div class="reactions">
+            <button aria-label="Like" class="react">👍</button>
+            <button aria-label="Love" class="react">❤️</button>
+            <button aria-label="Laugh" class="react">😂</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="typing-indicator" aria-hidden="true">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </section>
+
+    <form class="composer" onsubmit="return false;">
+      <button class="attach" type="button" aria-label="Attach">📎</button>
+      <input class="composer-input" type="text" placeholder="Type a message… (Enter not wired)" aria-label="Message" />
+      <button class="composer-send" type="submit">Send</button>
+    </form>
+  </main>
+</body>
+</html>
